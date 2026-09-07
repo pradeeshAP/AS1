@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+<defs>
+  <linearGradient id="ladderGrad" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#0f8fb0"/>
+    <stop offset="1" stop-color="#1c5fd6"/>
+  </linearGradient>
+  <linearGradient id="ladderGrad2" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#1c6fe0"/>
+    <stop offset="1" stop-color="#1c3fc0"/>
+  </linearGradient>
+</defs>
+
+<!-- faint triangle A watermark -->
+<polygon points="115,30 168,128 62,128" fill="#dfe6ef" opacity="0.55"/>
+
+<!-- cloud outline: one path reused twice with dash-split for two-tone -->
+<path id="cloudpath" d="M38,120
+  C18,120 10,100 22,88
+  C10,68 28,50 52,54
+  C56,26 90,10 118,24
+  C134,6 164,10 172,30
+  C196,26 210,48 198,66
+  C214,76 208,102 186,104
+  C188,118 172,126 156,118
+  C150,128 130,130 118,122
+  L60,122
+  C48,130 34,128 38,120 Z"
+  fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+
+<use href="#cloudpath" stroke="#e2401f" stroke-dasharray="34 100" stroke-dashoffset="0"/>
+<use href="#cloudpath" stroke="#f07a1e" stroke-dasharray="66 100" stroke-dashoffset="-34"/>
+
+<!-- ladder / ascending mark -->
+<polygon points="72,132 90,132 132,26 116,26" fill="url(#ladderGrad)"/>
+<polygon points="118,26 134,26 176,132 158,132" fill="url(#ladderGrad2)"/>
+<!-- rungs crossing both bars -->
+<line x1="89.9" y1="110" x2="158.5" y2="110" stroke="#eaf6fb" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+<line x1="100.1" y1="85" x2="148.8" y2="85" stroke="#eaf6fb" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<line x1="110.2" y1="60" x2="139.2" y2="60" stroke="#eaf6fb" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+
+<!-- wordmark -->
+<text x="110" y="170" text-anchor="middle" font-family="'Poppins','Manrope',Arial,sans-serif" font-weight="800" font-size="34" letter-spacing="1" fill="#1c5fd6">ASCENDING</text>
+<text x="110" y="198" text-anchor="middle" font-family="'Poppins','Manrope',Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="4" fill="#f07a1e">SOFTWARE</text>
+</svg>
