@@ -1,39 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f5f4ee;
-  --olive: #5a6b33;
-  --olive-light: #74893a;
-  --olive-dark: #3b441f;
-  --olive-darker: #2e3518;
-  --text-primary: #23241f;
-  --text-secondary: #6e6f68;
+  /* warm paper background */
+  --bg: #f6f3ec;
+  --bg-alt: #efe8da;
+  --surface: #ffffff;
+
+  /* brand — built from #4A4235 */
+  --brand: #4a4235;
+  --brand-light: #756a56;
+  --brand-dark: #332d23;
+  --brand-darker: #201b15;
+
+  /* premium metallic accent */
+  --gold: #b08d57;
+  --gold-light: #ddbf8e;
+
+  /* ink */
+  --ink: #201d18;
+  --ink-soft: #6c6357;
+
+  --line: rgba(32, 29, 24, 0.09);
   --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.75);
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-olive: var(--olive);
-  --color-olive-light: var(--olive-light);
-  --color-olive-dark: var(--olive-dark);
-  --color-olive-darker: var(--olive-darker);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-darker: var(--brand-darker);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
   --color-glass-bg: var(--glass-bg);
   --color-glass-border: var(--glass-border);
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
+  --font-display: var(--font-display);
 }
 
 html {
   background: var(--bg);
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--bg);
-  color: var(--text-primary);
+  color: var(--ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--bg);
+}
+
+/* thin, brand-tinted scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand) 45%, transparent);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
 }
 
 .glass-panel {
@@ -41,4 +89,301 @@ body {
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-heading), serif;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(100deg, var(--brand-dark), var(--brand-light) 55%, var(--gold));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.text-gradient-live {
+  background: linear-gradient(100deg, var(--brand-dark), var(--gold) 35%, var(--brand-light) 65%, var(--gold));
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradient-drift 6s ease-in-out infinite;
+}
+
+/* subtle film-grain texture, used as a fixed full-viewport overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* infinite marquee */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-x 32s linear infinite;
+}
+.animate-marquee-slow {
+  animation: marquee-x 48s linear infinite;
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(3%, -4%) scale(1.06);
+  }
+  66% {
+    transform: translate(-3%, 3%) scale(0.96);
+  }
+}
+.animate-blob {
+  animation: blob-drift 18s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+/* ---- per-icon hover motifs: each icon animates according to its own design ---- */
+
+@keyframes ekg-sweep {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -28;
+    opacity: 0.45;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.2);
+  }
+  35% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes drift-puff {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(1.5px, -2px);
+  }
+}
+@keyframes icon-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes swing-bag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes flicker-bolt {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.45;
+    transform: scale(0.9) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+@keyframes pop-check {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes pin-drop {
+  0% {
+    transform: translateY(-3px) scale(0.92);
+  }
+  55% {
+    transform: translateY(0) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes clasp-pop {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(1.4);
+  }
+}
+@keyframes truck-drive {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-1.5px) translateY(-1px);
+  }
+  60% {
+    transform: translateX(2.5px) translateY(0);
+  }
+}
+@keyframes clock-tick {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes bar-grow {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+@keyframes hand-left {
+  0%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  30% {
+    transform: rotate(-10deg) translate(-0.5px, 0.5px);
+  }
+  70% {
+    transform: rotate(6deg) translate(0.5px, -0.5px);
+  }
+}
+@keyframes hand-right {
+  0%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  30% {
+    transform: rotate(10deg) translate(0.5px, 0.5px);
+  }
+  70% {
+    transform: rotate(-6deg) translate(-0.5px, -0.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-blob,
+  .animate-float,
+  .text-gradient-live {
+    animation: none !important;
+  }
+  [class*="group-hover:[animation"] {
+    animation: none !important;
+  }
 }

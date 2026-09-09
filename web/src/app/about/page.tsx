@@ -6,7 +6,10 @@ import SectionHeading from "@/components/SectionHeading";
 import StatRow from "@/components/StatRow";
 import CtaBanner from "@/components/CtaBanner";
 import Reveal from "@/components/Reveal";
+import AnimatedLine from "@/components/motion/AnimatedLine";
+import TiltCard from "@/components/motion/TiltCard";
 import { CheckCircle2 } from "lucide-react";
+import { iconAnim } from "@/components/icons/iconMotion";
 
 export const metadata: Metadata = {
   title: "About — Ascending Software",
@@ -65,23 +68,23 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <div className="flex items-center gap-3">
-                <span className="h-px w-6 bg-olive/60" />
-                <span className="font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.18em] text-olive-dark uppercase">
+                <AnimatedLine className="h-px w-6 bg-brand/60" />
+                <span className="font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.18em] text-brand-dark uppercase">
                   Our Story
                 </span>
               </div>
-              <h2 className="mt-4 font-[family-name:var(--font-heading)] text-[26px] leading-tight font-bold text-text-primary sm:text-[30px]">
+              <h2 className="font-display mt-4 text-[26px] leading-tight font-medium text-ink sm:text-[30px]">
                 Started as a website studio. Grown into a full engineering
                 partner.
               </h2>
-              <p className="mt-5 text-[15.5px] leading-relaxed text-text-secondary">
+              <p className="mt-5 text-[15.5px] leading-relaxed text-ink-soft">
                 Ascending Software has been providing complete brand and
                 technology solutions across industries since day one. What
                 began with responsive, brand-first websites has grown into a
                 full-stack engineering practice — spanning cloud
                 architecture, data platforms, and intelligent automation.
               </p>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-text-secondary">
+              <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
                 We&apos;re an innovative, enthusiastic team that treats every
                 engagement as a long-term partnership, not a one-off project.
                 Whether you&apos;re a startup shipping your first product or an
@@ -92,22 +95,26 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.1} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {VALUES.map((v) => (
-                <div
+              {VALUES.map((v, i) => (
+                <TiltCard
                   key={v.title}
-                  className="rounded-2xl border border-black/6 bg-white p-6 shadow-[0_1px_0_rgba(255,255,255,0.6)_inset]"
+                  max={6}
+                  innerClassName="rounded-2xl border border-line bg-surface p-6 shadow-[0_1px_0_rgba(255,255,255,0.6)_inset]"
                 >
-                  <h4 className="font-[family-name:var(--font-heading)] text-[15px] font-bold text-olive-dark">
+                  <span className="font-display text-2xl text-gradient-brand">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h4 className="mt-2 font-[family-name:var(--font-heading)] text-[15px] font-bold text-brand-dark">
                     {v.title}
                   </h4>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-text-secondary">{v.body}</p>
-                </div>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-ink-soft">{v.body}</p>
+                </TiltCard>
               ))}
             </Reveal>
           </div>
         </section>
 
-        <section className="bg-white/50 py-20 sm:py-24">
+        <section className="bg-bg-alt py-20 sm:py-24">
           <div className="mx-auto w-full max-w-6xl px-4">
             <Reveal>
               <SectionHeading
@@ -127,12 +134,12 @@ export default function AboutPage() {
               {CHECKLIST.map((p) => (
                 <div
                   key={p}
-                  className="flex items-center gap-3.5 rounded-2xl border border-black/6 bg-white p-5"
+                  className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/25"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-olive-light to-olive-dark text-white">
-                    <CheckCircle2 size={15} strokeWidth={2.2} />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-light to-brand-dark text-white">
+                    <CheckCircle2 size={15} strokeWidth={2.2} className={iconAnim.pop} />
                   </span>
-                  <span className="text-[14.5px] font-semibold text-text-primary">{p}</span>
+                  <span className="text-[14.5px] font-semibold text-ink">{p}</span>
                 </div>
               ))}
             </Reveal>
@@ -144,20 +151,25 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our Process" title="How an engagement actually runs" align="center" className="mx-auto" />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {PROCESS.map((step, i) => (
-              <Reveal key={step.title} delay={i * 0.07}>
-                <div className="h-full rounded-2xl border border-black/6 bg-white p-5">
-                  <span className="font-[family-name:var(--font-heading)] text-sm font-bold text-olive">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h4 className="mt-3 font-[family-name:var(--font-heading)] text-[15px] font-bold text-text-primary">
-                    {step.title}
-                  </h4>
-                  <p className="mt-2 text-[13px] leading-relaxed text-text-secondary">{step.body}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="relative mt-16">
+            <div className="absolute top-[26px] right-0 left-0 hidden lg:block">
+              <AnimatedLine className="h-px w-full bg-line" />
+            </div>
+            <div className="grid grid-cols-2 gap-y-8 gap-x-4 sm:grid-cols-3 lg:grid-cols-5">
+              {PROCESS.map((step, i) => (
+                <Reveal key={step.title} delay={i * 0.08}>
+                  <div className="relative">
+                    <span className="font-display relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-line bg-surface text-sm font-medium text-brand shadow-[0_10px_24px_-14px_rgba(32,27,21,0.4)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h4 className="mt-4 font-[family-name:var(--font-heading)] text-[15px] font-bold text-ink">
+                      {step.title}
+                    </h4>
+                    <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">{step.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 

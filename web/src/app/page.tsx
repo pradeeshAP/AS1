@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import ValueRibbon from "@/components/ValueRibbon";
 import IndustriesSection from "@/components/home/IndustriesSection";
 import SolutionsSection from "@/components/home/SolutionsSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
@@ -14,6 +15,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <ValueRibbon />
         <IndustriesSection />
         <SolutionsSection />
         <WhyChooseUs />

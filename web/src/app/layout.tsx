@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Fraunces, Inter, Inter_Tight } from "next/font/google";
+import CustomCursor from "@/components/motion/CustomCursor";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -14,6 +16,13 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: "Ascending Software — Built for Real-World Impact",
   description:
@@ -24,9 +33,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${inter.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${interTight.variable} ${inter.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-bg">{children}</body>
+      <body className="min-h-full flex flex-col bg-bg">
+        <div className="grain-overlay" />
+        <ScrollProgress />
+        <CustomCursor />
+        {children}
+      </body>
     </html>
   );
 }

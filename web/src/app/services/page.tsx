@@ -5,6 +5,8 @@ import PageHeader from "@/components/PageHeader";
 import TechStack from "@/components/TechStack";
 import CtaBanner from "@/components/CtaBanner";
 import Reveal from "@/components/Reveal";
+import IconBadge from "@/components/IconBadge";
+import CircuitMotif from "@/components/motion/CircuitMotif";
 import { SOLUTIONS } from "@/lib/solutions";
 
 export const metadata: Metadata = {
@@ -29,29 +31,33 @@ export default function ServicesPage() {
             {SOLUTIONS.map((s, i) => (
               <Reveal key={s.title} delay={(i % 4) * 0.05}>
                 <div
-                  className={`grid grid-cols-1 gap-8 border-black/8 py-12 lg:grid-cols-[80px_1fr_1fr] lg:gap-10 ${
+                  className={`relative grid grid-cols-1 gap-8 overflow-hidden border-line py-12 lg:grid-cols-[80px_1fr_1fr] lg:gap-10 ${
                     i === 0 ? "border-t border-b" : "border-b"
                   }`}
                 >
-                  <span className="font-[family-name:var(--font-heading)] text-sm font-bold text-olive">
+                  <CircuitMotif
+                    seed={i}
+                    className="pointer-events-none absolute top-1/2 right-0 hidden h-20 w-32 -translate-y-1/2 opacity-60 lg:block"
+                  />
+                  <span className="font-display relative text-sm font-medium text-brand">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div>
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-olive-light to-olive-dark text-white shadow-[0_12px_24px_-8px_rgba(59,68,31,0.6)]">
-                      <s.icon size={26} strokeWidth={1.8} />
-                    </span>
-                    <h3 className="mt-5 font-[family-name:var(--font-heading)] text-[22px] font-bold text-text-primary">
+                  <div className="relative">
+                    <IconBadge variant="solid" size="lg">
+                      <s.icon size={25} strokeWidth={1.7} className={s.anim} />
+                    </IconBadge>
+                    <h3 className="font-display mt-5 text-[22px] font-medium text-ink">
                       {s.title}
                     </h3>
-                    <p className="mt-3 max-w-md text-[15px] leading-relaxed text-text-secondary">
+                    <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">
                       {s.description}
                     </p>
                   </div>
-                  <div className="flex flex-wrap content-start gap-2.5 lg:justify-end">
+                  <div className="relative flex flex-wrap content-start gap-2.5 lg:justify-end">
                     {s.bullets.map((b) => (
                       <span
                         key={b}
-                        className="h-fit rounded-full border border-black/8 bg-olive/8 px-4 py-2 text-[13px] font-semibold text-olive-dark"
+                        className="h-fit rounded-full border border-line bg-brand/8 px-4 py-2 text-[13px] font-semibold text-brand-dark"
                       >
                         {b}
                       </span>

@@ -4,6 +4,9 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/motion/TiltCard";
+import IconBadge from "@/components/IconBadge";
+import { iconAnim } from "@/components/icons/iconMotion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -15,16 +18,19 @@ export const metadata: Metadata = {
 const INFO_CARDS = [
   {
     icon: Mail,
+    anim: iconAnim.squish,
     title: "Email Us",
-    body: <a href="mailto:info@ascendingsoftware.com" className="hover:text-olive-dark">info@ascendingsoftware.com</a>,
+    body: <a href="mailto:info@ascendingsoftware.com" className="hover:text-brand-dark">info@ascendingsoftware.com</a>,
   },
   {
     icon: Phone,
+    anim: iconAnim.ring,
     title: "Call Us",
-    body: <a href="tel:+918883804379" className="hover:text-olive-dark">+91 88838 04379</a>,
+    body: <a href="tel:+918883804379" className="hover:text-brand-dark">+91 88838 04379</a>,
   },
   {
     icon: MapPin,
+    anim: iconAnim.pin,
     title: "Visit Us",
     body: (
       <>
@@ -36,6 +42,7 @@ const INFO_CARDS = [
   },
   {
     icon: Clock,
+    anim: iconAnim.tick,
     title: "Business Hours",
     body: "Mon – Sat · 9:00 AM – 6:30 PM IST",
   },
@@ -60,21 +67,22 @@ export default function ContactPage() {
 
             <Reveal delay={0.1} className="flex flex-col gap-4">
               {INFO_CARDS.map((c) => (
-                <div
+                <TiltCard
                   key={c.title}
-                  className="flex items-start gap-4 rounded-2xl border border-black/6 bg-white p-5"
+                  max={6}
+                  innerClassName="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-olive/10 text-olive-dark">
-                    <c.icon size={20} strokeWidth={1.8} />
-                  </span>
+                  <IconBadge>
+                    <c.icon size={19} strokeWidth={1.7} className={c.anim} />
+                  </IconBadge>
                   <div>
-                    <h4 className="text-[14.5px] font-bold text-text-primary">{c.title}</h4>
-                    <p className="mt-1 text-[14px] leading-relaxed text-text-secondary">{c.body}</p>
+                    <h4 className="text-[14.5px] font-bold text-ink">{c.title}</h4>
+                    <p className="mt-1 text-[14px] leading-relaxed text-ink-soft">{c.body}</p>
                   </div>
-                </div>
+                </TiltCard>
               ))}
 
-              <div className="overflow-hidden rounded-2xl border border-black/6">
+              <div className="overflow-hidden rounded-2xl border border-line">
                 <iframe
                   title="Ascending Software location"
                   loading="lazy"

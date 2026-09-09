@@ -6,26 +6,32 @@ import {
   Building2,
   Factory,
   GraduationCap,
-  HeartHandshake,
-  HeartPulse,
   Landmark,
   ShoppingBag,
   Truck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { ReactElement } from "react";
 import Reveal from "../Reveal";
 import SectionHeading from "../SectionHeading";
+import IconBadge from "../IconBadge";
+import HandshakeIcon from "../icons/HandshakeIcon";
+import HeartPulseIcon from "../icons/HeartPulseIcon";
+import AnimatedLine from "../motion/AnimatedLine";
+import { iconAnim } from "../icons/iconMotion";
 
-const INDUSTRIES: { icon: LucideIcon; label: string }[] = [
-  { icon: HeartPulse, label: "Healthcare" },
-  { icon: Landmark, label: "Finance & FinTech" },
-  { icon: GraduationCap, label: "Education & EdTech" },
-  { icon: ShoppingBag, label: "Retail & E-commerce" },
-  { icon: Factory, label: "Manufacturing" },
-  { icon: Truck, label: "Logistics & Supply Chain" },
-  { icon: Building2, label: "Real Estate" },
-  { icon: HeartHandshake, label: "Non-profit / NGO" },
-  { icon: Briefcase, label: "Enterprise Solutions" },
+type CustomIcon = (props: { size?: number; strokeWidth?: number; className?: string }) => ReactElement;
+
+const INDUSTRIES: { icon: LucideIcon | CustomIcon; label: string; anim: string }[] = [
+  { icon: HeartPulseIcon, label: "Healthcare", anim: "" },
+  { icon: Landmark, label: "Finance & FinTech", anim: iconAnim.glow },
+  { icon: GraduationCap, label: "Education & EdTech", anim: iconAnim.ring },
+  { icon: ShoppingBag, label: "Retail & E-commerce", anim: iconAnim.swing },
+  { icon: Factory, label: "Manufacturing", anim: iconAnim.bounce },
+  { icon: Truck, label: "Logistics & Supply Chain", anim: iconAnim.drive },
+  { icon: Building2, label: "Real Estate", anim: iconAnim.glow },
+  { icon: HandshakeIcon, label: "Non-profit / NGO", anim: "" },
+  { icon: Briefcase, label: "Enterprise Solutions", anim: iconAnim.squish },
 ];
 
 export default function IndustriesSection() {
@@ -41,22 +47,47 @@ export default function IndustriesSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="flex flex-col">
-            {INDUSTRIES.map(({ icon: Icon, label }, i) => (
+          <div className="relative flex flex-col">
+            <div className="pointer-events-none absolute top-2 bottom-2 left-[34px] w-px sm:left-[38px]">
+              <AnimatedLine vertical className="h-full w-px bg-line" />
+            </div>
+
+            {INDUSTRIES.map(({ icon: Icon, label, anim }, i) => (
               <motion.div
                 key={label}
-                whileHover={{ x: 6 }}
-                className={`group flex items-center gap-5 border-black/8 py-5 ${
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                whileHover={{ x: 8 }}
+                className={`group relative flex items-center gap-5 overflow-hidden border-line py-5 ${
                   i === 0 ? "border-t border-b" : "border-b"
                 }`}
               >
-                <span className="w-6 shrink-0 font-[family-name:var(--font-heading)] text-xs font-bold text-text-secondary/50">
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 -left-4 w-1 origin-top scale-y-0 bg-gradient-to-b from-brand to-gold transition-transform duration-300 group-hover:scale-y-100"
+                />
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-brand/[0.06] to-transparent transition-[width] duration-500 ease-out group-hover:w-full"
+                />
+
+                <motion.span
+                  whileHover={{ scale: 1.15 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 14 }}
+                  className="relative z-10 w-6 shrink-0 font-[family-name:var(--font-heading)] text-xs font-bold text-ink-soft/50 transition-colors duration-300 group-hover:text-brand"
+                >
                   {String(i + 1).padStart(2, "0")}
+                </motion.span>
+
+                <span className="relative z-10">
+                  <IconBadge variant="tint">
+                    <Icon size={19} strokeWidth={1.7} className={anim} />
+                  </IconBadge>
                 </span>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-olive/10 text-olive-dark transition-colors group-hover:bg-olive group-hover:text-white">
-                  <Icon size={19} strokeWidth={1.8} />
-                </span>
-                <span className="flex-1 font-[family-name:var(--font-heading)] text-[16px] font-semibold text-text-primary">
+
+                <span className="relative z-10 flex-1 font-[family-name:var(--font-heading)] text-[16px] font-semibold text-ink transition-colors group-hover:text-brand-dark">
                   {label}
                 </span>
               </motion.div>

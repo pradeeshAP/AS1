@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import AnimatedLine from "./motion/AnimatedLine";
+import Magnetic from "./motion/Magnetic";
+import Spotlight from "./motion/Spotlight";
 
 function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -59,7 +62,8 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-olive-darker text-white/90">
+    <Spotlight as="footer" size={520} className="mt-24 overflow-hidden bg-brand-darker text-white/90">
+      <AnimatedLine className="absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-8">
         <div>
           <Image src="/logo-full.svg" alt="Ascending Software" width={180} height={180} className="h-14 w-auto" />
@@ -70,14 +74,15 @@ export default function Footer() {
           </p>
           <div className="mt-6 flex gap-2.5">
             {SOCIALS.map(({ icon: Icon, label }) => (
-              <a
-                key={label}
-                href="#"
-                aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-olive-light hover:text-white"
-              >
-                <Icon width={15} height={15} />
-              </a>
+              <Magnetic key={label} strength={0.4}>
+                <a
+                  href="#"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-gold hover:text-gold-light"
+                >
+                  <Icon width={15} height={15} />
+                </a>
+              </Magnetic>
             ))}
           </div>
         </div>
@@ -91,7 +96,7 @@ export default function Footer() {
               <li key={l.label}>
                 <Link
                   href={l.href}
-                  className="text-[14.5px] text-white/60 transition-colors hover:text-olive-light"
+                  className="text-[14.5px] text-white/60 transition-colors hover:text-gold-light"
                 >
                   {l.label}
                 </Link>
@@ -109,7 +114,7 @@ export default function Footer() {
               <li key={l.label}>
                 <Link
                   href={l.href}
-                  className="text-[14.5px] text-white/60 transition-colors hover:text-olive-light"
+                  className="text-[14.5px] text-white/60 transition-colors hover:text-gold-light"
                 >
                   {l.label}
                 </Link>
@@ -124,12 +129,12 @@ export default function Footer() {
           </h5>
           <ul className="mt-5 flex flex-col gap-3 text-[14.5px] text-white/60">
             <li>
-              <a href="mailto:info@ascendingsoftware.com" className="hover:text-olive-light">
+              <a href="mailto:info@ascendingsoftware.com" className="hover:text-gold-light">
                 info@ascendingsoftware.com
               </a>
             </li>
             <li>
-              <a href="tel:+918883804379" className="hover:text-olive-light">
+              <a href="tel:+918883804379" className="hover:text-gold-light">
                 +91 88838 04379
               </a>
             </li>
@@ -146,15 +151,15 @@ export default function Footer() {
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-[13px] text-white/50 sm:flex-row">
           <p>© {new Date().getFullYear()} Ascending Software. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-olive-light">
+            <a href="#" className="hover:text-gold-light">
               Privacy Policy
             </a>
-            <a href="#" className="hover:text-olive-light">
+            <a href="#" className="hover:text-gold-light">
               Terms of Service
             </a>
           </div>
         </div>
       </div>
-    </footer>
+    </Spotlight>
   );
 }

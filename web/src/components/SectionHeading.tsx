@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import TextReveal from "./motion/TextReveal";
+import AnimatedLine from "./motion/AnimatedLine";
 
 export default function SectionHeading({
   eyebrow,
@@ -8,7 +10,7 @@ export default function SectionHeading({
   className = "",
 }: {
   eyebrow: string;
-  title: ReactNode;
+  title: string;
   description?: ReactNode;
   align?: "left" | "center";
   className?: string;
@@ -20,18 +22,19 @@ export default function SectionHeading({
       <div
         className={`flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}
       >
-        <span className="h-px w-6 bg-olive/60" />
-        <span className="font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.18em] text-olive-dark uppercase">
+        <AnimatedLine className="h-px w-6 bg-brand/60" />
+        <span className="font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.18em] text-brand-dark uppercase">
           {eyebrow}
         </span>
       </div>
-      <h2 className="mt-4 font-[family-name:var(--font-heading)] text-[30px] leading-[1.15] font-bold tracking-tight text-text-primary sm:text-[36px]">
-        {title}
-      </h2>
+      <TextReveal
+        as="h2"
+        text={title}
+        className="font-display mt-4 text-[30px] leading-[1.15] font-medium tracking-tight text-ink sm:text-[36px]"
+        stagger={0.035}
+      />
       {description && (
-        <p className="mt-4 text-[16px] leading-relaxed text-text-secondary">
-          {description}
-        </p>
+        <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">{description}</p>
       )}
     </div>
   );
